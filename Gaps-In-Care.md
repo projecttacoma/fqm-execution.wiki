@@ -5,10 +5,10 @@
 
 
 ### Representing Gaps 
-Gaps are presented as a resource known as a "GuidanceResponse",  instructions on generating this resource can be found [here](https://github.com/projecttacoma/fqm-execution#calculation-options)
-
+Gaps are presented as a resource known as a "GuidanceResponse" as part of a Gaps Bundle containing information for each detected issue. It is important to note that for each detected issue 
+Instructions on generating this resource can be found [here](https://github.com/projecttacoma/fqm-execution#calculation-options)
 ***
-
+An Example of a Guidance Response for a detected issue is shown below.
 ```{
   "resourceType": "GuidanceResponse",
   "id": "e3505055-e235-401d-9487-e9e250cc16dd",
@@ -43,7 +43,7 @@ Gaps are presented as a resource known as a "GuidanceResponse",  instructions on
   ],
   "status": "data-required",
   "moduleUri": "http://hl7.org/fhir/us/cqfmeasures/Measure/EXM130"
-}```
+}
 ***
-
+**Near Misses** - 
 ***
