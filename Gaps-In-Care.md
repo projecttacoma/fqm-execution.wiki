@@ -8,7 +8,7 @@
 Gaps are presented as a resource known as a "GuidanceResponse" as part of a Gaps Bundle containing information for each detected issue. It is important to note that for each detected issue 
 Instructions on generating this resource can be found [here](https://github.com/projecttacoma/fqm-execution#calculation-options)
 ***
-An Example of a Guidance Response for a detected issue is shown below.
+An Example of a Guidance Response for a detected issue  for a patient run against EXM130 is shown below.
 ```{
   "resourceType": "GuidanceResponse",
   "id": "e3505055-e235-401d-9487-e9e250cc16dd",
@@ -19,13 +19,15 @@ An Example of a Guidance Response for a detected issue is shown below.
         {
           "path": "code",
           "valueSet": "http://example.com/test-vs"
-        },
+        }
+      ],
+      "dateFilter": [
         {
-          "path": "status",
-          "code": [{
-            "system": "http://hl7.org/fhir/observation-status",
-            "code": "final"
-          }]
+          "path": "effectivePeriod",
+          "valuePeriod": {
+            "start": "2019-01-01",
+            "end": "2019-12-31"
+          }
         }
       ]
     }
@@ -35,8 +37,8 @@ An Example of a Guidance Response for a detected issue is shown below.
       "coding": [
         {
           "system": "CareGapReasonCodeSystem",
-          "code": "IncorectAttribute",
-          "display": "Data element had an incorrect attribute value"
+          "code": "DateOutOfRange",
+          "display": "Date of required data was out of range"
         }
       ]
     }
@@ -44,6 +46,11 @@ An Example of a Guidance Response for a detected issue is shown below.
   "status": "data-required",
   "moduleUri": "http://hl7.org/fhir/us/cqfmeasures/Measure/EXM130"
 }
+```
+This example shows the case where a patient had a colonoscopy but it did not occur within the date range that 
+*** 
+**Value Filter** -A **value filter** determines whether the resource has a value within a certain range. There is no value filter option currently part of the data requirement type
+
 ***
-**Near Misses** - 
+**Near Misses** - A **“near miss”** is defined as a gap where the Retrieve statement for a data element has a value, but a subsequent query filter on that data element made the clause false
 ***
