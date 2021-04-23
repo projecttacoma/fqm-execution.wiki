@@ -12,7 +12,7 @@ Gaps are presented as a resource known as a "[GuidanceResponse](http://hl7.org/f
 
 Instructions on generating this resource can be found [here](https://github.com/projecttacoma/fqm-execution#calculation-options)
 ***
-An Example of a Guidance Response for a detected issue  for a patient run against EXM130 is shown below.
+An Example of a Guidance Response for a detected issue for EXM130 is shown below.
 ```{
   "resourceType": "GuidanceResponse",
   "id": "e3505055-e235-401d-9487-e9e250cc16dd",
@@ -58,3 +58,13 @@ This example shows the case where a patient had a colonoscopy but it did not occ
 ***
 **Near Misses** - A **“near miss”** is defined as a gap where the Retrieve statement for a data element has a value, but a subsequent query filter on that data element made the clause false
 ***
+**CQL Example Using EXM 130**
+The CQL clauses that will cause a patient to fall into the numerator are listed below:
+```define "Numerator":
+	exists "Colonoscopy Performed"
+		or exists "Fecal Occult Blood Test Performed"
+		or exists "Flexible Sigmoidoscopy Performed"
+		or exists "Fecal Immunochemical Test DNA"
+		or exists "CT Colonography Performed"
+```
+The output for a patient that would have 
