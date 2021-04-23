@@ -1,3 +1,6 @@
+A gap in care is defined as a discrepancy between recommended best practices and the services that are actually provided and documented.
+More simply gaps give information as to why a patient isn't in the numerator. If a patient is not in the numerator, our prototype attempts to give detailed information as to why that is the case.
+
 ### Types of Gaps: 
 - **OR Gaps** - A set of gaps for which **only one gap** needs to be closed in order for the patient to meet standards for quality of care
 
@@ -5,7 +8,8 @@
 
 
 ### Representing Gaps 
-Gaps are presented as a resource known as a "GuidanceResponse" as part of a Gaps Bundle containing information for each detected issue. It is important to note that for each detected issue 
+Gaps are presented as a resource known as a "[GuidanceResponse](http://hl7.org/fhir/us/davinci-deqm/2020Sep/gaps-in-care-reporting.html)" as part of a Gaps Bundle containing information for each detected issue. It is important to note that for each detected issue multiple guidance responses can potentially exist.
+
 Instructions on generating this resource can be found [here](https://github.com/projecttacoma/fqm-execution#calculation-options)
 ***
 An Example of a Guidance Response for a detected issue  for a patient run against EXM130 is shown below.
