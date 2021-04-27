@@ -51,7 +51,6 @@ An Example of a Guidance Response for a detected issue for EXM130 is shown below
   "moduleUri": "http://hl7.org/fhir/us/cqfmeasures/Measure/EXM130"
 }
 ```
-This example shows the case where a patient had a colonoscopy but it did not occur within the date range that 
 *** 
 **Value Filter** -A **value filter** determines whether the resource has a value within a certain range. There is no value filter option currently part of the data requirement type
 
@@ -70,17 +69,38 @@ The CQL clauses that will cause a patient to fall into the numerator are listed 
 		or exists "CT Colonography Performed"
 ```
 
-A patient that doesn't have a colonoscopy within the set time period (2019) when run against this measure would generate this output that contains this snippet:
-  ``` {
+A patient that doesn't have a colonoscopy within the set time period (2019) but did have one and meets none of the other criteria in defined in the CQL for a patient to fall into the numerator.
+For example: 
+```
+"productOrService": {
+              "coding": [{ "system": "http://snomed.info/sct", "code": "73761001", "display": "Colonoscopy" }],
+              "text": "Colonoscopy"
+            },
+            "servicedPeriod": { "start": "2009-09-08T11:21:48-04:00", "end": "2009-09-08T11:36:48-04:00" },
+            "locationCodeableConcept": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/ex-serviceplace",
+                  "code": "21",
+                  "display": "Inpatient Hospital"
+                }
+              ]
+            },
+```
+ 
+when run against this measure would generate this output that contains this snippet within the DetectedIssue resource for one of the tests conditions that was not met:
+```
+          "contained": [
+            {
               "resourceType": "GuidanceResponse",
-              "id": "442abd69-225f-4923-8b2a-09e470d247b3",
+              "id": "5bbfcda9-e6d2-4e0d-9eb0-d9a8443bde5c",
               "dataRequirement": [
                 {
-                  "type": "Observation",
+                  "type": "Procedure",
                   "codeFilter": [
                     {
                       "path": "code",
-                      "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.464.1003.198.12.1011"
+                      "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.464.1003.108.12.1020"
                     }
                   ]
                 }
@@ -100,3 +120,5 @@ A patient that doesn't have a colonoscopy within the set time period (2019) when
               "moduleUri": "http://hl7.org/fhir/us/cqfmeasures/Measure/EXM130"
             },
 ```
+
+It flags that there is a CareGapReasonCodeSystem and the reason for that gap is that the patient was missing all of the procedures. 
