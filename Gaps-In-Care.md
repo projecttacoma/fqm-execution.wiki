@@ -67,4 +67,34 @@ The CQL clauses that will cause a patient to fall into the numerator are listed 
 		or exists "Fecal Immunochemical Test DNA"
 		or exists "CT Colonography Performed"
 ```
-The output for a patient that would have 
+
+A patient that doesn't have a colonoscopy within the set time period (2019) when run against this measure would generate this output that contains this snippet:
+  ``` {
+              "resourceType": "GuidanceResponse",
+              "id": "442abd69-225f-4923-8b2a-09e470d247b3",
+              "dataRequirement": [
+                {
+                  "type": "Observation",
+                  "codeFilter": [
+                    {
+                      "path": "code",
+                      "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.464.1003.198.12.1011"
+                    }
+                  ]
+                }
+              ],
+              "reasonCode": [
+                {
+                  "coding": [
+                    {
+                      "system": "CareGapReasonCodeSystem",
+                      "code": "Missing",
+                      "display": "No Data Element found from Value Set"
+                    }
+                  ]
+                }
+              ],
+              "status": "data-required",
+              "moduleUri": "http://hl7.org/fhir/us/cqfmeasures/Measure/EXM130"
+            },
+```
