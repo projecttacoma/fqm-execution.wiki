@@ -59,7 +59,9 @@ This example shows the case where a patient had a colonoscopy but it did not occ
 **Near Misses** - A **“near miss”** is defined as a gap where the Retrieve statement for a data element has a value, but a subsequent query filter on that data element made the clause false
 ***
 **CQL Example Using EXM 130**
+
 The CQL clauses that will cause a patient to fall into the numerator are listed below:
+
 ```define "Numerator":
 	exists "Colonoscopy Performed"
 		or exists "Fecal Occult Blood Test Performed"
