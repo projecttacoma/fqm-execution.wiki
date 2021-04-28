@@ -1,10 +1,11 @@
+##Overview
 A gap in care is defined as a discrepancy between recommended best practices and the services that are actually provided and documented.
-More simply gaps give information as to why a patient isn't in the numerator. If a patient is not in the numerator, our prototype attempts to give detailed information as to why that is the case.
+More simply gaps give information as to why a patient isn't in the numerator. If a patient is not in the numerator, our prototype attempts to give detailed information as to why that is the case. Currently this only supports positive improvement (i.e. scoring types is "increase") and only proportion based scoring (not episode of care or continuous variable) 
 
 ### Types of Gaps: 
-- **OR Gaps** - A set of gaps for which **only one gap** needs to be closed in order for the patient to meet standards for quality of care
+- **OR Gaps** - A set of gaps for which **only one gap** needs to be closed in order for the patient to meet standards for quality of care.  These types of gaps are represented by multiple GuidanceResponses within a FHIR DetectedIssue
 
-- **AND Gaps** - A set of gaps for which **every gap** must be closed in order for the patient to meet standards for quality of care
+- **AND Gaps** - A set of gaps for which **every gap** must be closed in order for the patient to meet standards for quality of care. This type of gap is represented by
 
 
 ### Representing Gaps 
@@ -51,8 +52,7 @@ An Example of a Guidance Response for a detected issue for EXM130 is shown below
   "moduleUri": "http://hl7.org/fhir/us/cqfmeasures/Measure/EXM130"
 }
 ```
-*** 
-**Value Filter** -A **value filter** determines whether the resource has a value within a certain range. There is no value filter option currently part of the data requirement type
+****Value Filter**** -A **value filter** determines whether the resource has a value within a certain range. There is no value filter option currently part of the data requirement type
 
 ***
 **Near Misses** - A **“near miss”** is defined as a gap where the Retrieve statement for a data element has a value, but a subsequent query filter on that data element made the clause false
