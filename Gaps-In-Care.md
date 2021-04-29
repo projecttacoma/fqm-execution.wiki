@@ -1,57 +1,21 @@
-##Overview
-A gap in care is defined as a discrepancy between recommended best practices and the services that are actually provided and documented.
-More simply gaps give information as to why a patient isn't in the numerator. If a patient is not in the numerator, our prototype attempts to give detailed information as to why that is the case. Currently this only supports [positive improvement](http://hl7.org/fhir/us/cqfmeasures/2021May/StructureDefinition-measure-cqfm-definitions.html#Measure.improvementNotation)  and only proportion based scoring (not episode of care or continuous variable) 
+## Overview
+
+A gap in care is defined as a discrepancy between recommended best practices and the services that are actually provided and documented. For example a gap would be identified if a patient was supposed to have a colonoscopy to land in the numerator but that procedure was never performed.
+More simply gaps give information as to why a patient isn't in the numerator. If a patient is not in the numerator, our prototype attempts to give detailed information as to why that is the case. Currently this only supports [positive improvement](http://hl7.org/fhir/us/cqfmeasures/2021May/StructureDefinition-measure-cqfm-definitions.html#Measure.improvementNotation)  and only proportion based scoring (not episode of care or continuous variable)  If you would like  to read more about Gaps in
+Care concepts/workflows, see the DEQM [implementation guide](http://hl7.org/fhir/us/davinci-deqm/2020Sep/gaps-in-care-reporting.html)
 
 ### Types of Gaps: 
 - **OR Gaps** - A set of gaps for which **only one gap** needs to be closed in order for the patient to meet standards for quality of care.  These types of gaps are represented by multiple GuidanceResponses within a FHIR DetectedIssue
 
-- **AND Gaps** - A set of gaps for which **every gap** must be closed in order for the patient to meet standards for quality of care. This type of gap is represented by
+- **AND Gaps** - A set of gaps for which **every gap** must be closed in order for the patient to meet standards for quality of care. This type of gap is represented by multiple detectedIssues resources.
 
 
 ### Representing Gaps 
-Gaps are presented as a resource known as a "[GuidanceResponse](http://hl7.org/fhir/us/davinci-deqm/2020Sep/gaps-in-care-reporting.html)" as part of a Gaps Bundle containing information for each detected issue. It is important to note that for each detected issue multiple guidance responses can potentially exist.
+Gaps are presented as a resource known as a "[GuidanceResponse](https://www.hl7.org/fhir/guidanceresponse.html)" as part of a Gaps Bundle containing information for each detected issue. It is important to note that for each detected issue multiple guidance responses can potentially exist.
 
 Instructions on generating this resource can be found [here](https://github.com/projecttacoma/fqm-execution#calculation-options)
 ***
-An Example of a Guidance Response for a detected issue for EXM130 is shown below.
-```{
-  "resourceType": "GuidanceResponse",
-  "id": "e3505055-e235-401d-9487-e9e250cc16dd",
-  "dataRequirement": [
-    {
-      "type": "Observation",
-      "codeFilter": [
-        {
-          "path": "code",
-          "valueSet": "http://example.com/test-vs"
-        }
-      ],
-      "dateFilter": [
-        {
-          "path": "effectivePeriod",
-          "valuePeriod": {
-            "start": "2019-01-01",
-            "end": "2019-12-31"
-          }
-        }
-      ]
-    }
-  ],
-  "reasonCode": [
-    {
-      "coding": [
-        {
-          "system": "CareGapReasonCodeSystem",
-          "code": "DateOutOfRange",
-          "display": "Date of required data was out of range"
-        }
-      ]
-    }
-  ],
-  "status": "data-required",
-  "moduleUri": "http://hl7.org/fhir/us/cqfmeasures/Measure/EXM130"
-}
-```
+
 ****Value Filter**** -A **value filter** determines whether the resource has a value within a certain range. There is no value filter option currently part of the data requirement type (please note that this portion of the code is under active development and is very much a WIP)
 
 ***
