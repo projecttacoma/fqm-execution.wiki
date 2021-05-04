@@ -4,19 +4,73 @@ A gap in care is defined as a discrepancy between recommended best practices and
 More simply gaps give information as to why a patient isn't in the numerator. If a patient is not in the numerator, our prototype attempts to give detailed information as to why that is the case. Currently this only supports [positive improvement](http://hl7.org/fhir/us/cqfmeasures/2021May/StructureDefinition-measure-cqfm-definitions.html#Measure.improvementNotation)  and only proportion based scoring (not episode of care or continuous variable)  If you would like  to read more about Gaps in
 Care concepts/workflows, see the DEQM [implementation guide](http://hl7.org/fhir/us/davinci-deqm/2020Sep/gaps-in-care-reporting.html)
 
-### Types of Gaps: 
-- **OR Gaps** - A set of gaps for which **only one gap** needs to be closed in order for the patient to meet standards for quality of care.  These types of gaps are represented by multiple GuidanceResponses within a FHIR DetectedIssue
+### Types of Gaps:
 
-- **AND Gaps** - A set of gaps for which **every gap** must be closed in order for the patient to meet standards for quality of care. This type of gap is represented by multiple detectedIssues resources.
+- **OR Gaps** - A set of gaps for which **only one gap**  of potentially many needs to be closed in order for the patient to meet standards for quality of care.  "Or" gaps are represented by a single DetectedIssue resource, with multiple GuidanceResponses, indicating that any of the nested GuidanceResponses would satisfy the DetectedIssue.
 
+- **AND Gaps** -The converse is an And gap (which we define as any non-Or gap, at the moment), where you need each of several gaps to be addressed to put the patient into the desired population. "And" gaps are represented by multiple DetectedIssue resources, each with a single GuidanceResponse
+
+Further information can be seen [here](https://github.com/projecttacoma/fqm-execution/pull/54) in this pr description
 
 ### Representing Gaps 
-Gaps are presented as a resource known as a "[GuidanceResponse](https://www.hl7.org/fhir/guidanceresponse.html)" as part of a Gaps Bundle containing information for each detected issue. It is important to note that for each detected issue multiple guidance responses can potentially exist.
+![Representing different types of care gaps]( https://user-images.githubusercontent.com/49001/115582557-15891980-a297-11eb-9dd4-dccaff9f728a.png)
 
+Gaps are presented as a resource known as a "[GuidanceResponse](https://www.hl7.org/fhir/guidanceresponse.html)" as part of a Gaps Bundle containing information for each detected issue. It is important to note that for each detected issue multiple guidance responses can potentially exist.
+In order to showcase the relevant information for each gap make use of reasonCode and dataRequirement elements. 
 Instructions on generating this resource can be found [here](https://github.com/projecttacoma/fqm-execution#calculation-options)
 ***
 
-****Value Filter**** -A **value filter** determines whether the resource has a value within a certain range. There is no value filter option currently part of the data requirement type (please note that this portion of the code is under active development and is very much a WIP)
+****Value Filter**** -A **value filter** determines whether the resource has a value within a certain range. There is no value filter option currently part of the data requirement type (please note that this portion of the code is under active development and is very much a WIP) An example of what this might look like in a unit test fixture: 
+```JSON
+{
+  "resourceType": "GuidanceResponse",
+  "id": "e3505055-e235-401d-9487-e9e250cc16dd",
+  "dataRequirement": [
+    {
+      "type": "Observation",
+      "codeFilter": [
+        {
+          "path": "code",
+          "valueSet": "http://example.com/test-vs"
+        }
+      ],
+      "extension": [
+        {
+          "url": "http://example.com/dr-value",
+          "extension": [
+            {
+              "url": "dr-value-attribute",
+              "valueString": "result"
+            },
+            {
+              "url": "dr-value-filter",
+              "valueRange": {
+                "high": {
+                  "value": 9,
+                  "unit": "%"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "reasonCode": [
+    {
+      "coding": [
+        {
+          "system": "CareGapReasonCodeSystem",
+          "code": "ValueOutOfRange",
+          "display": "Data element was found, but value was out of range"
+        }
+      ]
+    }
+  ],
+  "status": "data-required",
+  "moduleUri": "http://hl7.org/fhir/us/cqfmeasures/Measure/EXM130"
+}
+```
 
 ***
 **Near Misses** - A **“near miss”** is defined as a gap where the Retrieve statement for a data element has a value, but a subsequent query filter on that data element made the clause false
@@ -25,7 +79,15 @@ Instructions on generating this resource can be found [here](https://github.com/
 
 The CQL clauses that will cause a patient to fall into the numerator are listed below:
 
-```define "Numerator":
+```CQL 
+define "Colonoscopy Performed":
+ [Procedure: "Colonoscopy"] Colonoscopy
+   where Colonoscopy.status = 'completed'
+     and Global."Normalize Interval"(Colonoscopy.performed) ends 10 years
+or less on or before end of "Measurement Period"
+
+
+define "Numerator":
 	exists "Colonoscopy Performed"
 		or exists "Fecal Occult Blood Test Performed"
 		or exists "Flexible Sigmoidoscopy Performed"
@@ -33,31 +95,42 @@ The CQL clauses that will cause a patient to fall into the numerator are listed 
 		or exists "CT Colonography Performed"
 ```
 
-A patient that doesn't have a colonoscopy within the set time period (2019) but did have one and meets none of the other criteria in defined in the CQL for a patient to fall into the numerator.
+A patient that doesn't have a colonoscopy within the set time period ( a ten year range of 2010-2019) but did have one and meets none of the other criteria in defined in the CQL for a patient to fall into the numerator.
 For example: 
+```JSON 
+ "resource": {
+      "resourceType": "Procedure",
+      "id": "denom-EXM130-2",
+      "meta": {
+        "profile": [ "http://hl7.org/fhir/us/core/StructureDefinition/us-core-procedure" ]
+      },
+      "status": "completed",
+      "code": {
+        "coding": [ {
+          "system": "http://www.ama-assn.org/go/cpt",
+          "code": "44393",
+          "display": "Colonoscopy through stoma; with ablation of tumor(s), polyp(s), or other lesion(s) not amenable to removal by hot biopsy forceps, bipolar cautery or snare technique"
+        } ]
+      },
+      "subject": {
+        "reference": "Patient/denom-EXM130"
+      },
+      "performedPeriod": {
+        "start": "2009-12-30T12:00:00",
+        "end": "2009-12-30T13:00:00"
+      }
+    },
+    "request": {
+      "method": "PUT",
+      "url": "Procedure/denom-EXM130-2"
+    }
+  } ]
 ```
-"productOrService": {
-              "coding": [{ "system": "http://snomed.info/sct", "code": "73761001", "display": "Colonoscopy" }],
-              "text": "Colonoscopy"
-            },
-            "servicedPeriod": { "start": "2009-09-08T11:21:48-04:00", "end": "2009-09-08T11:36:48-04:00" },
-            "locationCodeableConcept": {
-              "coding": [
-                {
-                  "system": "http://terminology.hl7.org/CodeSystem/ex-serviceplace",
-                  "code": "21",
-                  "display": "Inpatient Hospital"
-                }
-              ]
-            },
-```
- 
 when run against this measure would generate this output that contains this snippet within the DetectedIssue resource for one of the tests conditions that was not met:
-```
-          "contained": [
-            {
+```JSON
+{
               "resourceType": "GuidanceResponse",
-              "id": "5bbfcda9-e6d2-4e0d-9eb0-d9a8443bde5c",
+              "id": "d4f7cdec-5097-4169-94d7-70b00c9267f2",
               "dataRequirement": [
                 {
                   "type": "Procedure",
@@ -85,4 +158,4 @@ when run against this measure would generate this output that contains this snip
             },
 ```
 
-It flags that there is a CareGapReasonCodeSystem and the reason for that gap is that the patient was missing all of the procedures. 
+It flags that there is a CareGapReasonCodeSystem and the reason for that gap is that the patient was missing all of the procedures.  It is important to note that the reasonCode is currently under active development  and may change.
