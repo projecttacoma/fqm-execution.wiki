@@ -1,23 +1,29 @@
 ## Overview
 
-A gap in care is defined as a discrepancy between recommended best practices and the services that are actually provided and documented. For example a gap would be identified if a patient was supposed to have a colonoscopy to land in the numerator but that procedure was never performed.
-More simply gaps give information as to why a patient isn't in the numerator. If a patient is not in the numerator, our prototype attempts to give detailed information as to why that is the case. Currently this only supports [positive improvement](http://hl7.org/fhir/us/cqfmeasures/2021May/StructureDefinition-measure-cqfm-definitions.html#Measure.improvementNotation)  and only proportion based scoring (not episode of care or continuous variable)  If you would like  to read more about Gaps in
+A gap in care is defined as a discrepancy between recommended best practices and the services that are actually provided and documented for a given patient. For example, a gap in care would be identified if a patient was supposed to have a colonoscopy, landing them in the numerator, but that procedure was never performed.
+
+More simply, gaps give information as to why a patient does not land in the numerator. If a patient is not in the numerator, our prototype attempts to give detailed information as to why that is the case. 
+
+The [measure’s improvement notation](http://hl7.org/fhir/us/cqfmeasures/2021May/StructureDefinition-measure-cqfm-definitions.html#Measure.improvementNotation) determines whether an increase or decrease in score is the preferred result. For a positive improvement measure, patients in the denominator are considered, but patients in the numerator are not considered when calculating the gaps in care. If a negative improvement measure is instead specified, patients in the numerator will be considered when calculating the gaps in care.
+
+Our current implementation only supports proportion-based scoring and does not support an episode of care of continuous variable. If you would like  to read more about Gaps in
 Care concepts/workflows, see the DEQM [implementation guide](http://hl7.org/fhir/us/davinci-deqm/2020Sep/gaps-in-care-reporting.html)
 
 ### Types of Gaps:
 
 - **OR Gaps** - A set of gaps for which **only one gap**  of potentially many needs to be closed in order for the patient to meet standards for quality of care.  "Or" gaps are represented by a single DetectedIssue resource, with multiple GuidanceResponses, indicating that any of the nested GuidanceResponses would satisfy the DetectedIssue.
 
-- **AND Gaps** -The converse is an And gap (which we define as any non-Or gap, at the moment), where you need each of several gaps to be addressed to put the patient into the desired population. "And" gaps are represented by multiple DetectedIssue resources, each with a single GuidanceResponse
+- **AND Gaps** -The converse is an "And" gap (which we define as any non-Or gap, at the moment), where you need each of several gaps to be addressed to put the patient into the desired population. "And" gaps are represented by multiple DetectedIssue resources, each with a single GuidanceResponse
 
-Further information can be seen [here](https://github.com/projecttacoma/fqm-execution/pull/54) in this pr description
+Further information on "Or"/"And" gaps is provided in this [Pull Request description](https://github.com/projecttacoma/fqm-execution/pull/54).
 
 ### Representing Gaps 
 ![Representing different types of care gaps]( https://user-images.githubusercontent.com/49001/115582557-15891980-a297-11eb-9dd4-dccaff9f728a.png)
 
-Gaps are presented as a resource known as a "[GuidanceResponse](https://www.hl7.org/fhir/guidanceresponse.html)" as part of a Gaps Bundle containing information for each detected issue. It is important to note that for each detected issue multiple guidance responses can potentially exist.
-In order to showcase the relevant information for each gap make use of reasonCode and dataRequirement elements. 
-Instructions on generating this resource can be found [here](https://github.com/projecttacoma/fqm-execution#calculation-options)
+Gaps are presented as a resource known as a "[GuidanceResponse](https://www.hl7.org/fhir/guidanceresponse.html)" as part of a Gaps Bundle containing information for each detected issue. It is important to note that multiple guidance responses can exist for each detected issue.
+
+In order to showcase the relevant information for each gap, make use of `reasonCode` and `dataRequirement` elements. 
+Instructions on generating this resource can be found [here](https://github.com/projecttacoma/fqm-execution#calculation-options).
 ***
 
 ****Value Filter**** -A **value filter** determines whether the resource has a value within a certain range. There is no value filter option currently part of the data requirement type (please note that this portion of the code is under active development and is very much a WIP) An example of what this might look like in a unit test fixture: 
