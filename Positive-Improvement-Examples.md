@@ -13,7 +13,41 @@ For this example, the measure bundle used in the CLI command is the [EXM124-9.0.
 ### JSON Output
 The result of this calculation is a FHIR Bundle containing four resources of type `Composition`, `MeasureReport`, `Patient`, and `DetectedIssue`.
 
-The `DetectedIssue` is as follows:
+The `Composition` resource is as follows:
+```json
+{
+  "resource": {
+    "resourceType": "Composition",
+    "type": {
+      "coding": [{
+        "system": "http://hl7.org/fhir/us/davinci-deqm/CodeSystem/gaps-doc-type",
+        "code": "gaps-doc",
+        "display": "Gaps in Care Report"
+      }]
+    },
+    "author": [{
+      "reference": "Patient/denom-EXM124"
+    }],
+    "subject": {
+      "reference": "Patient/denom-EXM124"
+    },
+    "date": "2022-01-21T16:36:50.634Z",
+    "title": "Gaps in Care Report",
+    "status": "preliminary",
+    "section": [{
+      "title": "http://hl7.org/fhir/us/cqfmeasures/Measure/EXM124",
+      "focus": {
+        "reference": "MeasureReport/03a0c39f-869c-4264-803b-6fea34e03097"
+      },
+      "entry": [{
+        "reference": "DetectedIssue/688f0a49-7934-42db-9509-49ca87d524cd"
+      }]
+    }]
+  }
+}
+```
+
+The `DetectedIssue` resource is as follows:
 
 ```json
 {
