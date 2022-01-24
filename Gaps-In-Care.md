@@ -4,10 +4,10 @@ A gap in care is defined as a discrepancy between recommended best practices and
 
 More simply, gaps give information as to why a patient does not land in the numerator. If a patient is not in the numerator, our prototype attempts to give detailed information as to why that is the case. 
 
-The [measure’s improvement notation](http://hl7.org/fhir/us/cqfmeasures/2021May/StructureDefinition-measure-cqfm-definitions.html#Measure.improvementNotation) determines whether an increase or decrease in score is the preferred result. For a positive improvement measure, patients in the denominator are considered, but patients in the numerator are not considered when calculating the gaps in care. If a negative improvement measure is instead specified, patients in the numerator will be considered when calculating the gaps in care.
+The [measure’s improvement notation](http://hl7.org/fhir/us/cqfmeasures/2021May/StructureDefinition-measure-cqfm-definitions.html#Measure.improvementNotation) determines whether an increase or decrease in score is the preferred result. For a positive improvement measure, patients in the denominator are considered, but patients in the numerator are not considered when calculating the gaps in care. If, instead, a negative improvement measure is specified, patients in the numerator will be considered when calculating the gaps in care.
 
 Our current implementation only supports proportion-based scoring and does not support an episode of care of continuous variable. If you would like  to read more about Gaps in
-Care concepts/workflows, see the DEQM [implementation guide](http://hl7.org/fhir/us/davinci-deqm/2020Sep/gaps-in-care-reporting.html)
+Care concepts/workflows, see the DEQM [implementation guide](http://hl7.org/fhir/us/davinci-deqm/2020Sep/gaps-in-care-reporting.html).
 
 ### Types of Gaps:
 
@@ -81,7 +81,7 @@ Instructions on generating this resource can be found [here](https://github.com/
 ***
 **Near Misses** - A **“near miss”** is defined as a gap where the Retrieve statement for a data element has a value, but a subsequent query filter on that data element made the clause false
 ***
-**CQL Example Using EXM 130**
+**CQL Example Using EXM 130 Measure**
 
 The CQL clauses that will cause a patient to fall into the numerator are listed below:
 
@@ -101,7 +101,8 @@ define "Numerator":
 		or exists "CT Colonography Performed"
 ```
 
-A patient that doesn't have a colonoscopy within the set time period ( a ten year range of 2010-2019) but did have one and meets none of the other criteria in defined in the CQL for a patient to fall into the numerator.
+A patient who does not have a colonoscopy within the set time period (a 10-year range of 2010-2019) but did have one, and meets none of the other criteria, would fall into the numerator, according to the CQL clause above.
+
 For example: 
 ```JSON 
  "resource": {
@@ -165,4 +166,4 @@ when run against this measure would generate this output that contains this snip
            
 ```
 
-It flags that there is a CareGapReasonCodeSystem and the reason for that gap is that the patient was missing all of the procedures.  It is important to note that the reasonCode is currently under active development  and may change.
+It flags that there is a `CareGapReasonCodeSystem` and the reason for that gap is that the patient was missing all of the procedures.  It is important to note that the `reasonCode` is currently under active development and may change.
