@@ -26,7 +26,7 @@ In order to showcase the relevant information for each gap, make use of `reasonC
 Instructions on generating this resource can be found [here](https://github.com/projecttacoma/fqm-execution#calculation-options).
 ***
 
-****Value Filter**** -A **value filter** determines whether the resource has a value within a certain range. There is no value filter option currently part of the data requirement type (please note that this portion of the code is under active development and is very much a WIP) An example of what this might look like in a unit test fixture: 
+****Value Filter**** -A **value filter** determines whether the resource has a value within a certain range. There is no value filter option currently part of the data requirement type (please note that this portion of the code is under active development and is very much a WIP). An example of what this might look like in a unit test fixture: 
 ```JSON
 {
   "resourceType": "GuidanceResponse",
@@ -132,7 +132,7 @@ For example:
       "url": "Procedure/denom-EXM130-2"
     }
 ```
-when run against this measure would generate this output that contains this snippet within the DetectedIssue resource for one of the tests conditions that was not met:>
+when run against this measure would generate this output that contains this snippet within the DetectedIssue resource for one of the tests conditions that was not met:
 ```JSON
 {
     "resourceType": "GuidanceResponse",
