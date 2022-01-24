@@ -150,13 +150,3 @@ The `DetectedIssue` resource is as follows:
   }
 }
 ```
-
-
-## Gaps in Care Calculation Output for ___ Measure
-
-### CLI Command
-```
-fqm-execution -o gaps -m /path/to/EXM___/measure/bundle.json -p /path/to/EXM___/numerator/patient/bundle.json > reports.json
-```
-
-### JSON Output
