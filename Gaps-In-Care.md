@@ -131,7 +131,6 @@ For example:
       "method": "PUT",
       "url": "Procedure/denom-EXM130-2"
     }
-  } ]
 ```
 when run against this measure would generate this output that contains this snippet within the DetectedIssue resource for one of the tests conditions that was not met:>
 ```JSON
