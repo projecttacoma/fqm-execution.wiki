@@ -10,7 +10,7 @@ The following two examples show the output from `fqm-execution`'s gaps in care c
 fqm-execution -o gaps -m /path/to/EXM130/measure/bundle.json -p /path/to/EXM130/denominator/patient/bundle.json -s 2019-01-01 -e 2019-12-31 > reports.json
 ```
 
-For this example, the measure bundle used in the CLI command is the [EXM130-7.3.000 bundle](https://github.com/DBCG/connectathon/blob/28d976d5e2ecf8ffa9badb82964395877323b63f/fhir401/bundles/measure/EXM130-7.3.000/EXM130-7.3.000-bundle.json), and the patient bundle used is the [EXM130-7.0.000 test denominator patient bundle](https://github.com/DBCG/connectathon/blob/28d976d5e2ecf8ffa9badb82964395877323b63f/fhir401/bundles/measure/EXM130-7.3.000/EXM130-7.3.000-files/tests-denom-EXM130-bundle.json). 
+For this example, the measure bundle used in the CLI command is the [EXM130-7.3.000 bundle](https://github.com/DBCG/connectathon/blob/28d976d5e2ecf8ffa9badb82964395877323b63f/fhir401/bundles/measure/EXM130-7.3.000/EXM130-7.3.000-bundle.json), and the patient bundle used is the [EXM130-7.3.000 test denominator patient bundle](https://github.com/DBCG/connectathon/blob/28d976d5e2ecf8ffa9badb82964395877323b63f/fhir401/bundles/measure/EXM130-7.3.000/EXM130-7.3.000-files/tests-denom-EXM130-bundle.json). 
 
 In this example, we restrict the starting date to 01/01/2019 and the ending date to 12/31/2019.
 
