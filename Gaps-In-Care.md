@@ -153,7 +153,7 @@ when run against this measure would generate this output that contains this snip
         "coding": [
           {
             "system": "CareGapReasonCodeSystem",
-            "code": "Missing",
+            "code": "Not Found",
             "display": "No Data Element found from Value Set"
           }
         ]
