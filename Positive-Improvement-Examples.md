@@ -193,7 +193,7 @@ The `DetectedIssue` resource is as follows:
         "reasonCode": [{
           "coding": [{
             "system": "CareGapReasonCodeSystem",
-            "code": "Missing",
+            "code": "NotFound",
             "display": "No Data Element found from Value Set"
           }]
         }],
@@ -228,7 +228,7 @@ The `DetectedIssue` resource is as follows:
         "reasonCode": [{
           "coding": [{
             "system": "CareGapReasonCodeSystem",
-            "code": "Missing",
+            "code": "NotFound",
             "display": "No Data Element found from Value Set"
           }]
         }],
@@ -288,7 +288,7 @@ The `DetectedIssue` resource is as follows:
         "reasonCode": [{
           "coding": [{
             "system": "CareGapReasonCodeSystem",
-            "code": "Missing",
+            "code": "NotFound",
             "display": "No Data Element found from Value Set"
           }]
         }],
@@ -323,7 +323,7 @@ The `DetectedIssue` resource is as follows:
         "reasonCode": [{
           "coding": [{
             "system": "CareGapReasonCodeSystem",
-            "code": "Missing",
+            "code": "NotFound",
             "display": "No Data Element found from Value Set"
           }]
         }],
@@ -560,7 +560,7 @@ The `DetectedIssue` resource is as follows:
         "reasonCode": [{
           "coding": [{
             "system": "CareGapReasonCodeSystem",
-            "code": "Missing",
+            "code": "NotFound",
             "display": "No Data Element found from Value Set"
           }]
         }],
