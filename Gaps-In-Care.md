@@ -26,7 +26,8 @@ In order to showcase the relevant information for each gap, make use of `reasonC
 Instructions on generating this resource can be found [here](https://github.com/projecttacoma/fqm-execution#calculation-options).
 ***
 
-****Value Filter**** -A **value filter** determines whether the resource has a value within a certain range. There is no value filter option currently part of the data requirement type (please note that this portion of the code is under active development and is very much a WIP). An example of what this might look like in a unit test fixture: 
+****Value Filter**** -A **value filter** determines whether the resource has a value within a certain range. Currently this is supported using an [extension ](http://build.fhir.org/ig/HL7/cqf-measures/StructureDefinition-cqfm-valueFilter.html). This allows for  additional value-based filters to be specified as part of a data requirement.
+ An example of what this might look like in a unit test fixture: 
 ```JSON
 {
   "resourceType": "GuidanceResponse",
@@ -77,9 +78,8 @@ Instructions on generating this resource can be found [here](https://github.com/
   "moduleUri": "http://hl7.org/fhir/us/cqfmeasures/Measure/EXM130"
 }
 ```
-
 ***
-**Near Misses** - A **“near miss”** is defined as a gap where the Retrieve statement for a data element has a value, but a subsequent query filter on that data element made the clause false
+**Reason Detail** - Instead of classifying the kinds of gaps with more information than just “Not Found data” but that didn't fall into the  care gap, we have  added reason detail to the guidance response
 ***
 **CQL Example Using EXM 130 Measure**
 
