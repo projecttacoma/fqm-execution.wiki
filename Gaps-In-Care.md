@@ -52,8 +52,6 @@ Instructions on generating this resource can be found [here](https://github.com/
 
 ```
 ***
-**Reason Detail** - Instead of classifying the kinds of gaps with more information than just NotFound with the display text:“Data Element Not Found” but that didn't fall into the  care gap, we have  added reason detail to the guidance response
-***
 **CQL Example Using EXM 130 Measure**
 
 The CQL clauses that will cause a patient to fall into the numerator are listed below:
@@ -78,7 +76,46 @@ A patient who does not have a colonoscopy within the set time period (a 10-year 
 
 For example: 
 ```JSON 
-  {
+  "id": "0106786e-5c24-4c8a-aa03-868e180d787a",
+  "status": "data-required",
+  "moduleUri": "http://hl7.org/fhir/us/cqfmeasures/Measure/EXM130",
+  "dataRequirement": [
+    {
+      "type": "Procedure",
+      "codeFilter": [
+        {
+          "path": "code",
+          "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.464.1003.108.12.1020"
+}, {
+          "path": "status",
+          "code": [
+            {
+              "code": "completed",
+              "system": "http://hl7.org/fhir/event-status"
+} ]
+} ],
+      "dateFilter": [
+        {
+          "path": "performed.end",
+          "valuePeriod": {
+            "start": "2009-12-31T00:00:00.000Z",
+            "end": "2019-12-31T00:00:00.000Z"
+          }
+} ]
+} ],
+  "reasonCode": [
+    {
+"coding": [ {
+          "system": "CareGapReasonCodeSystem",
+          "code": "NotFound",
+          "display": "Data Element Not Found"
+} ]
+} ]
+}
+```
+When run against this measure would generate this output that contains this snippet within the DetectedIssue resource for one of the tests conditions that was not met:
+```JSON
+ {
   "resourceType": "GuidanceResponse",
   "id": "8268f280-26f6-487b-9042-4afd8105f909",
   "status": "data-required",
@@ -132,37 +169,8 @@ For example:
 ] }
 ] }
 ```
-When run against this measure would generate this output that contains this snippet within the DetectedIssue resource for one of the tests conditions that was not met:
-```JSON
-{
-    "resourceType": "GuidanceResponse",
-    "id": "d4f7cdec-5097-4169-94d7-70b00c9267f2",
-    "dataRequirement": [
-      {
-        "type": "Procedure",
-        "codeFilter": [
-          {
-            "path": "code",
-            "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.464.1003.108.12.1020"
-          }
-        ]
-      }
-    ],
-    "reasonCode": [
-      {
-        "coding": [
-          {
-            "system": "CareGapReasonCodeSystem",
-            "code": "Not Found",
-            "display": "No Data Element found from Value Set"
-          }
-        ]
-      }
-    ],
-    "status": "data-required",
-    "moduleUri": "http://hl7.org/fhir/us/cqfmeasures/Measure/EXM130"
-  },
-           
-```
 
 It flags that there is a `CareGapReasonCodeSystem` and the reason for that gap is that the patient was missing all of the procedures.  It is important to note that the `reasonCode` is currently under active development and may change.
+
+**Reason Detail** - Instead of classifying the kinds of gaps with more information than just NotFound with the display text:“Data Element Not Found” but that didn't fall into the  care gap, we have  added reason detail to the guidance response
+***
