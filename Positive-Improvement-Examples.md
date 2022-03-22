@@ -194,7 +194,7 @@ The `DetectedIssue` resource is as follows:
           "coding": [{
             "system": "CareGapReasonCodeSystem",
             "code": "NotFound",
-            "display": "No Data Element found from Value Set"
+            "display": "Data Element Not Found"
           }]
         }],
         "status": "data-required",
@@ -229,7 +229,7 @@ The `DetectedIssue` resource is as follows:
           "coding": [{
             "system": "CareGapReasonCodeSystem",
             "code": "NotFound",
-            "display": "No Data Element found from Value Set"
+            "display": "Data Element Not Found"
           }]
         }],
         "status": "data-required",
@@ -289,7 +289,7 @@ The `DetectedIssue` resource is as follows:
           "coding": [{
             "system": "CareGapReasonCodeSystem",
             "code": "NotFound",
-            "display": "No Data Element found from Value Set"
+            "display": "Data Element Not Found"
           }]
         }],
         "status": "data-required",
@@ -324,7 +324,7 @@ The `DetectedIssue` resource is as follows:
           "coding": [{
             "system": "CareGapReasonCodeSystem",
             "code": "NotFound",
-            "display": "No Data Element found from Value Set"
+            "display": "Data Element Not Found"
           }]
         }],
         "status": "data-required",
@@ -561,7 +561,7 @@ The `DetectedIssue` resource is as follows:
           "coding": [{
             "system": "CareGapReasonCodeSystem",
             "code": "NotFound",
-            "display": "No Data Element found from Value Set"
+            "display": "Data Element Not Found"
           }]
         }],
         "status": "data-required",
