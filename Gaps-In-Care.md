@@ -29,54 +29,7 @@ Instructions on generating this resource can be found [here](https://github.com/
 ****Value Filter**** -A **value filter** determines whether the resource has a value within a certain range. Currently this is supported using an [extension ](http://build.fhir.org/ig/HL7/cqf-measures/StructureDefinition-cqfm-valueFilter.html). This allows for  additional value-based filters to be specified as part of a data requirement.
  An example of what this might look like in a unit test fixture: 
 ```JSON
-{
-  "resourceType": "GuidanceResponse",
-  "id": "e3505055-e235-401d-9487-e9e250cc16dd",
-  "dataRequirement": [
-    {
-      "type": "Observation",
-      "codeFilter": [
-        {
-          "path": "code",
-          "valueSet": "http://example.com/test-vs"
-        }
-      ],
-      "extension": [
-        {
-          "url": "http://example.com/dr-value",
-          "extension": [
-            {
-              "url": "dr-value-attribute",
-              "valueString": "result"
-            },
-            {
-              "url": "dr-value-filter",
-              "valueRange": {
-                "high": {
-                  "value": 9,
-                  "unit": "%"
-                }
-              }
-            }
-          ]
-        }
-      ]
-    }
-  ],
-  "reasonCode": [
-    {
-      "coding": [
-        {
-          "system": "CareGapReasonCodeSystem",
-          "code": "ValueOutOfRange",
-          "display": "Data element was found, but value was out of range"
-        }
-      ]
-    }
-  ],
-  "status": "data-required",
-  "moduleUri": "http://hl7.org/fhir/us/cqfmeasures/Measure/EXM130"
-}
+
 ```
 ***
 **Reason Detail** - Instead of classifying the kinds of gaps with more information than just “Not Found data” but that didn't fall into the  care gap, we have  added reason detail to the guidance response
@@ -105,7 +58,7 @@ A patient who does not have a colonoscopy within the set time period (a 10-year 
 
 For example: 
 ```JSON 
- "resource": {
+  {
       "resourceType": "Procedure",
       "id": "denom-EXM130-2",
       "meta": {
@@ -126,10 +79,6 @@ For example:
         "start": "2009-12-30T12:00:00",
         "end": "2009-12-30T13:00:00"
       }
-    },
-    "request": {
-      "method": "PUT",
-      "url": "Procedure/denom-EXM130-2"
     }
 ```
 when run against this measure would generate this output that contains this snippet within the DetectedIssue resource for one of the tests conditions that was not met:
