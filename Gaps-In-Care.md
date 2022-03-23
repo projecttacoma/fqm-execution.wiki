@@ -27,29 +27,60 @@ Instructions on generating this resource can be found [here](https://github.com/
 ***
 
 ****Value Filter**** -A **value filter** determines whether the resource has a value within a certain range. Currently this is supported using an [extension ](http://build.fhir.org/ig/HL7/cqf-measures/StructureDefinition-cqfm-valueFilter.html). This allows for  additional value-based filters to be specified as part of a data requirement.
- An example of what this might look like in a unit test fixture: 
+ An example of what this might look like: 
 ```JSON
 {
-"url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-valueFilter",
-"extension": [
-  {
-    "url": "path",
-    "valueString": "value"
-
-}, {
-        "url": "comparator",
-        "valueCode": "eq"
-      },
-      {
-        "url": "value",
-        "valueRange": {
-          "high": {
-            "value": 9,
-            "unit": "%"
-} }
-} ]
-} ]
-
+  "resourceType": "GuidanceResponse",
+  "id": "e3505055-e235-401d-9487-e9e250cc16dd",
+  "status": "data-required",
+  "moduleUri": "http://hl7.org/fhir/us/cqfmeasures/Measure/EXM130",
+  "dataRequirement": [
+    {
+      "type": "Observation",
+      "codeFilter": [
+        {
+          "path": "code",
+          "valueSet": "http://example.com/test-vs"
+        }
+      ],
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-valueFilter",
+          "extension": [
+            {
+              "url": "path",
+              "valueString": "value"
+            },
+            {
+              "url": "comparator",
+              "valueCode": "eq"
+            },
+            {
+              "url": "value",
+              "valueRange": {
+                "high": {
+                  "value": 9,
+                  "unit": "%"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "reasonCode": [
+    {
+      "coding": [
+        {
+          "system": "CareGapReasonCodeSystem",
+          "code": "ValueOutOfRange",
+          "display": "Data element was found, but value was out of range"
+        }
+      ]
+    }
+  ]
+}
 ```
 ***
 **CQL Example Using EXM 130 Measure**
@@ -76,46 +107,7 @@ A patient who does not have a colonoscopy within the set time period (a 10-year 
 
 For example: 
 ```JSON 
-  "id": "0106786e-5c24-4c8a-aa03-868e180d787a",
-  "status": "data-required",
-  "moduleUri": "http://hl7.org/fhir/us/cqfmeasures/Measure/EXM130",
-  "dataRequirement": [
-    {
-      "type": "Procedure",
-      "codeFilter": [
-        {
-          "path": "code",
-          "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.464.1003.108.12.1020"
-}, {
-          "path": "status",
-          "code": [
-            {
-              "code": "completed",
-              "system": "http://hl7.org/fhir/event-status"
-} ]
-} ],
-      "dateFilter": [
-        {
-          "path": "performed.end",
-          "valuePeriod": {
-            "start": "2009-12-31T00:00:00.000Z",
-            "end": "2019-12-31T00:00:00.000Z"
-          }
-} ]
-} ],
-  "reasonCode": [
-    {
-"coding": [ {
-          "system": "CareGapReasonCodeSystem",
-          "code": "NotFound",
-          "display": "Data Element Not Found"
-} ]
-} ]
-}
-```
-When run against this measure would generate this output that contains this snippet within the DetectedIssue resource for one of the tests conditions that was not met:
-```JSON
- {
+{
   "resourceType": "GuidanceResponse",
   "id": "8268f280-26f6-487b-9042-4afd8105f909",
   "status": "data-required",
@@ -127,14 +119,16 @@ When run against this measure would generate this output that contains this snip
         {
           "path": "code",
           "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.464.1003.108.12.1020"
-}, {
+        },
+        {
           "path": "status",
           "code": [
             {
               "code": "completed",
               "system": "http://hl7.org/fhir/event-status"
-}
-] }
+            }
+          ]
+        }
       ],
       "dateFilter": [
         {
@@ -143,14 +137,17 @@ When run against this measure would generate this output that contains this snip
             "start": "2009-12-31T00:00:00.000Z",
             "end": "2019-12-31T00:00:00.000Z"
           }
-} ]
-} ],
+        }
+      ]
+    }
+  ],
   "reasonCode": [
     {
-"coding": [ {
+      "coding": [
+        {
           "system": "CareGapReasonCodeSystem",
           "code": "DateOutOfRange",
-          "display": "Value is out of specified range",
+          "display": "Date is out of specified range",
           "extension": [
             {
               "url": "ReasonDetail",
@@ -160,14 +157,19 @@ When run against this measure would generate this output that contains this snip
                   "valueReference": {
                     "reference": "Procedure/denom-EXM130-2"
                   }
-}, {
+                },
+                {
                   "url": "path",
                   "valueString": "performed.end"
                 }
-] }
-] }
-] }
-] }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
 ```
 
 It flags that there is a `CareGapReasonCodeSystem` and the reason for that gap is that the patient was missing all of the procedures.  It is important to note that the `reasonCode` is currently under active development and may change.
