@@ -82,17 +82,17 @@ Instructions on generating this resource can be found [here](https://github.com/
   ]
 }
 ```
-***
-**CQL Example Using EXM 130 Measure**
 
-The CQL clauses that will cause a patient to fall into the numerator are listed below:
+### Example using EXM130
+
+The Colorectal Cancer Screening eCQM (EXM130) measures the percentage of adults 50-75 years of age who had appropriate screening for colorectal cancer within certain time bounds of the measurement period. Below are two relevant snippets of CQL from this measure that show what could cause a patient to fall into the numerator:
 
 ```CQL 
 define "Colonoscopy Performed":
  [Procedure: "Colonoscopy"] Colonoscopy
    where Colonoscopy.status = 'completed'
      and Global."Normalize Interval"(Colonoscopy.performed) ends 10 years
-or less on or before end of "Measurement Period"
+       or less on or before end of "Measurement Period"
 
 
 define "Numerator":
@@ -103,9 +103,98 @@ define "Numerator":
 		or exists "CT Colonography Performed"
 ```
 
-A patient who does not have a colonoscopy within the set time period (a 10-year range of 2010-2019) but did have one, and meets none of the other criteria, would fall into the numerator, according to the CQL clause above. (ie the following gap would be generated if the Patient had none of the data elements queried by the Numerator statement)
+A patient who does not have any of the data elements queried for by the numerator would generate a `GuidanceResponse` with code `NotFound`, as no data elements could be located. For example:
 
-For example: 
+``` JSON
+{
+  "resourceType": "GuidanceResponse",
+  "id": "0106786e-5c24-4c8a-aa03-868e180d787a",
+  "status": "data-required",
+  "moduleUri": "http://hl7.org/fhir/us/cqfmeasures/Measure/EXM130",
+  "dataRequirement": [
+    {
+      "type": "Procedure",
+      "codeFilter": [
+        {
+          "path": "code",
+          "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.464.1003.108.12.1020"
+        },
+        {
+          "path": "status",
+          "code": [
+            {
+              "code": "completed",
+              "system": "http://hl7.org/fhir/event-status"
+            }
+          ]
+        }
+      ],
+      "dateFilter": [
+        {
+          "path": "performed.end",
+          "valuePeriod": {
+            "start": "2009-12-31T00:00:00.000Z",
+            "end": "2019-12-31T00:00:00.000Z"
+          }
+        }
+      ]
+    }
+  ],
+  "reasonCode": [
+    {
+      "coding": [
+        {
+          "system": "CareGapReasonCodeSystem",
+          "code": "NotFound",
+          "display": "Data Element Not Found"
+        }
+      ]
+    }
+  ]
+}
+```
+
+The above example is a basic gap for this measure. Since no data was present on the hypothetical patient's record, we could only say that the data was `NotFound` for that gap. Now, consider a case where a different patient has a Colonoscopy procedure on their record, e.g.:
+
+``` JSON
+{
+  "resourceType": "Procedure",
+  "id": "denom-EXM130-2",
+  "meta": {
+    "profile": ["http://hl7.org/fhir/us/core/StructureDefinition/us-core-procedure"]
+  },
+  "status": "completed",
+  "code": {
+    "coding": [
+      {
+        "system": "http://www.ama-assn.org/go/cpt",
+        "code": "44393",
+        "display": "Colonoscopy through stoma; with ablation of tumor(s), polyp(s), or other lesion(s) not amenable to removal by hot biopsy forceps, bipolar cautery or snare technique"
+      }
+    ]
+  },
+  "subject": {
+    "reference": "Patient/denom-EXM130"
+  },
+  "performedPeriod": {
+    "start": "2009-12-30T12:00:00",
+    "end": "2009-12-30T13:00:00"
+  }
+}
+```
+
+Note that the `performedPeriod` of this Procedure is `2009-12-30T12:00:00 - 2009-12-30T13:00:00`. For a measurement period of `2019-01-01 - 2019-12-31`, this Procedure falls just outside of the range asked for by the `"Colonoscopy Performed"` CQL statement:
+
+``` CQL
+define "Colonoscopy Performed":
+ [Procedure: "Colonoscopy"] Colonoscopy
+   where Colonoscopy.status = 'completed'
+     and Global."Normalize Interval"(Colonoscopy.performed) ends 10 years
+       or less on or before end of "Measurement Period"
+```
+
+When running gaps in care for this specific patient, the engine can add some more detail to the `GuidanceResponse` that conveys information beyond the fact that no matching data element for the Numerator logic was found. This concept is referred to as "Reason Detail". The following `GuidanceResponse` demonstrates this (note the different `reasonCode`):
+
 ```JSON 
 {
   "resourceType": "GuidanceResponse",
@@ -172,7 +261,4 @@ For example:
 }
 ```
 
-It flags that there is a `CareGapReasonCodeSystem` and the reason for that gap is that the patient was missing all of the procedures.  It is important to note that the `reasonCode` is currently under active development and may change.
-
-**Reason Detail** - Instead of classifying the kinds of gaps with more information than just NotFound with the display text:“Data Element Not Found” but that didn't fall into the  care gap, we have  added reason detail to the guidance response
-***
+We use a custom `ReasonDetail` extension (actual definition is still a work in progress) that indicates which specific piece of data is causing the `DateOutOfRange` reason (`Procedure/denom-EXM130-2`), as well as which property on that resource (`performed.end`).
