@@ -19,134 +19,173 @@ The result of this calculation is a FHIR Bundle containing four resources of typ
 The `Composition` resource is as follows:
 ```json
 {
-  "resource": {
-    "resourceType": "Composition",
-    "type": {
-      "coding": [{
+  "resourceType": "Composition",
+  "type": {
+    "coding": [
+      {
         "system": "http://hl7.org/fhir/us/davinci-deqm/CodeSystem/gaps-doc-type",
         "code": "gaps-doc",
         "display": "Gaps in Care Report"
-      }]
-    },
-    "author": [{
+      }
+    ]
+  },
+  "author": [
+    {
       "reference": "Patient/numer-EXM506"
-    }],
-    "subject": {
-      "reference": "Patient/numer-EXM506"
-    },
-    "date": "2022-01-24T13:56:20.493Z",
-    "title": "Gaps in Care Report",
-    "status": "preliminary",
-    "section": [{
+    }
+  ],
+  "subject": {
+    "reference": "Patient/numer-EXM506"
+  },
+  "date": "2022-03-23T17:26:29.939Z",
+  "title": "Gaps in Care Report",
+  "status": "preliminary",
+  "section": [
+    {
       "title": "http://hl7.org/fhir/us/cqfmeasures/Measure/EXM506",
       "focus": {
-        "reference": "MeasureReport/1dbfdc50-9323-4258-8dec-a985ed96fd95"
+        "reference": "MeasureReport/f118119d-db32-461c-a599-6491b8ad7e4f"
       },
-      "entry": [{
-          "reference": "DetectedIssue/7ed4d15f-475f-4678-be95-de27aef27720"
+      "entry": [
+        {
+          "reference": "DetectedIssue/4c6f2cbe-d99d-4119-8248-3374a824388d"
         },
         {
-          "reference": "DetectedIssue/26c4eb92-9b21-4115-b062-f86d56ef6536"
+          "reference": "DetectedIssue/dc459863-9638-4b72-b520-70907de7fe6f"
         }
       ]
-    }]
-  }
+    }
+  ]
 }
 ```
 
-The `DetectedIssue` resource is as follows:
+The two `DetectedIssue` resources are as follows:
 ```json
 {
-  "resource": {
-    "resourceType": "DetectedIssue",
-    "id": "7ed4d15f-475f-4678-be95-de27aef27720",
-    "status": "final",
-    "code": {
-      "coding": [{
+  "resourceType": "DetectedIssue",
+  "id": "4c6f2cbe-d99d-4119-8248-3374a824388d",
+  "status": "final",
+  "code": {
+    "coding": [
+      {
         "system": "http://terminology.hl7.org/CodeSystem/detectedissue-category",
         "code": "care-gap",
         "display": "Gap in Care Detected"
-      }]
-    },
-    "evidence": [{
-      "detail": [{
-        "reference": "#8c8fec63-3ddc-467b-94a2-be36b4f0a4e8"
-      }]
-    }],
-    "contained": [{
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "detail": [
+        {
+          "reference": "#ee6fa868-aa27-4e32-94a0-d2aeed10cb98"
+        }
+      ]
+    }
+  ],
+  "contained": [
+    {
       "resourceType": "GuidanceResponse",
-      "id": "8c8fec63-3ddc-467b-94a2-be36b4f0a4e8",
-      "dataRequirement": [{
-        "type": "Encounter",
-        "codeFilter": [{
-            "path": "code",
-            "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.666.5.307"
-          },
-          {
-            "path": "status",
-            "code": [{
-              "code": "finished",
-              "system": "http://hl7.org/fhir/encounter-status"
-            }]
-          }
-        ]
-      }],
-      "reasonCode": [{
-        "coding": [{
-          "system": "CareGapReasonCodeSystem",
-          "code": "Present",
-          "display": "Data element was found"
-        }]
-      }],
+      "id": "ee6fa868-aa27-4e32-94a0-d2aeed10cb98",
+      "dataRequirement": [
+        {
+          "type": "Encounter",
+          "codeFilter": [
+            {
+              "path": "code",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.666.5.307"
+            },
+            {
+              "path": "status",
+              "code": [
+                {
+                  "code": "finished",
+                  "system": "http://hl7.org/fhir/encounter-status"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "reasonCode": [
+        {
+          "coding": [
+            {
+              "system": "CareGapReasonCodeSystem",
+              "code": "Present",
+              "display": "Data Element is Present"
+            }
+          ]
+        }
+      ],
       "status": "data-required",
       "moduleUri": "http://hl7.org/fhir/us/cqfmeasures/Measure/EXM506"
-    }]
-  }
-}, {
-  "resource": {
-    "resourceType": "DetectedIssue",
-    "id": "26c4eb92-9b21-4115-b062-f86d56ef6536",
-    "status": "final",
-    "code": {
-      "coding": [{
+    }
+  ]
+}
+```
+
+``` json
+{
+  "resourceType": "DetectedIssue",
+  "id": "dc459863-9638-4b72-b520-70907de7fe6f",
+  "status": "final",
+  "code": {
+    "coding": [
+      {
         "system": "http://terminology.hl7.org/CodeSystem/detectedissue-category",
         "code": "care-gap",
         "display": "Gap in Care Detected"
-      }]
-    },
-    "evidence": [{
-      "detail": [{
-        "reference": "#bf9418da-72a8-4996-88f7-b423e0a3d27c"
-      }]
-    }],
-    "contained": [{
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "detail": [
+        {
+          "reference": "#cc82adba-e702-4164-a90e-49315ba1a730"
+        }
+      ]
+    }
+  ],
+  "contained": [
+    {
       "resourceType": "GuidanceResponse",
-      "id": "bf9418da-72a8-4996-88f7-b423e0a3d27c",
-      "dataRequirement": [{
-        "type": "Encounter",
-        "codeFilter": [{
-            "path": "code",
-            "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.666.5.307"
-          },
-          {
-            "path": "status",
-            "code": [{
-              "code": "finished",
-              "system": "http://hl7.org/fhir/encounter-status"
-            }]
-          }
-        ]
-      }],
-      "reasonCode": [{
-        "coding": [{
-          "system": "CareGapReasonCodeSystem",
-          "code": "Present",
-          "display": "Data element was found"
-        }]
-      }],
+      "id": "cc82adba-e702-4164-a90e-49315ba1a730",
+      "dataRequirement": [
+        {
+          "type": "Encounter",
+          "codeFilter": [
+            {
+              "path": "code",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.666.5.307"
+            },
+            {
+              "path": "status",
+              "code": [
+                {
+                  "code": "finished",
+                  "system": "http://hl7.org/fhir/encounter-status"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "reasonCode": [
+        {
+          "coding": [
+            {
+              "system": "CareGapReasonCodeSystem",
+              "code": "Present",
+              "display": "Data Element is Present"
+            }
+          ]
+        }
+      ],
       "status": "data-required",
       "moduleUri": "http://hl7.org/fhir/us/cqfmeasures/Measure/EXM506"
-    }]
-  }
+    }
+  ]
 }
 ```
